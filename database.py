@@ -5,10 +5,11 @@ from sqlalchemy.orm import declarative_base, sessionmaker
 from dotenv import load_dotenv
 
 load_dotenv()
-
+MYSQL_DATABASE_URL="postgresql+psycopg2://library_db10_user:vl1JvtHFQkbGgnbyEi46grVBbKyff6pm@dpg-dcd53u0u01pc738ebccg-a.oregon-postgres.render.com/library_db10"
 DATABASE_URL = (
     os.getenv("DATABASE_URL")
     or os.getenv("MYSQL_DATABASE_URL")
+    or MYSQL_DATABASE_URL
 )
 
 if not DATABASE_URL:
